@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCITILSqlite001.ProductosPage"
+             Title="Productos"
+             BackgroundColor="#F0FDF4">
+
+    <ContentPage.Resources>
+        <Style x:Key="Etiqueta" TargetType="Label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#065F46" />
+            <Setter Property="Margin" Value="12,0,0,3" />
+        </Style>
+
+        <Style x:Key="CajaPildora" TargetType="Border">
+            <Setter Property="Stroke" Value="#A7F3D0" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="#064E3B" />
+            <Setter Property="PlaceholderColor" Value="#9CA3AF" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <Style x:Key="Boton" TargetType="Button">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="CornerRadius" Value="22" />
+            <Setter Property="HeightRequest" Value="42" />
+            <Setter Property="Padding" Value="6,0" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout>
+
+            <!-- Encabezado tipo franja -->
+            <VerticalStackLayout BackgroundColor="#065F46" Padding="20,16">
+                <Label Text="CRUD de Productos"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+                <Label Text="Registre los productos y asígnelos a una categoría"
+                       FontSize="12"
+                       TextColor="#A7F3D0" />
+            </VerticalStackLayout>
+
+            <!-- Formulario -->
+            <VerticalStackLayout Padding="20,16" Spacing="10">
+
+                <VerticalStackLayout>
+                    <Label Text="Id" Style="{StaticResource Etiqueta}" />
+                    <Border Style="{StaticResource CajaPildora}">
+                        <Entry x:Name="txtId"
+                               Placeholder="Ingrese el Id"
+                               Keyboard="Numeric" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout>
+                    <Label Text="Nombre" Style="{StaticResource Etiqueta}" />
+                    <Border Style="{StaticResource CajaPildora}">
+                        <Entry x:Name="txtNombre"
+                               Placeholder="Ingrese el Nombre" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout>
+                    <Label Text="Descripcion" Style="{StaticResource Etiqueta}" />
+                    <Border Style="{StaticResource CajaPildora}">
+                        <Entry x:Name="txtDescripcion"
+                               Placeholder="Ingrese la Descripcion" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout>
+                    <Label Text="Precio" Style="{StaticResource Etiqueta}" />
+                    <Border Style="{StaticResource CajaPildora}">
+                        <Entry x:Name="txtPrecio"
+                               Placeholder="Ingrese el Precio"
+                               Keyboard="Numeric" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout>
+                    <Label Text="Stock" Style="{StaticResource Etiqueta}" />
+                    <Border Style="{StaticResource CajaPildora}">
+                        <Entry x:Name="txtStock"
+                               Placeholder="Ingrese el Stock"
+                               Keyboard="Numeric" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout>
+                    <Label Text="Categoria" Style="{StaticResource Etiqueta}" />
+                    <Border Style="{StaticResource CajaPildora}">
+                        <Picker x:Name="pickerCategoria"
+                                Title="Seleccione la Categoria"
+                                ItemDisplayBinding="{Binding Nombre}"
+                                TextColor="#064E3B"
+                                TitleColor="#9CA3AF" />
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Botones -->
+            <Grid Padding="20,0,20,20"
+                  ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="10" RowSpacing="10">
+
+                <Button x:Name="cmdConsultar"
+                        Grid.Row="0" Grid.Column="0"
+                        Text="Consultar"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#0F766E"
+                        Clicked="cmdConsultar_Clicked" />
+
+                <Button x:Name="cmdInsertar"
+                        Grid.Row="0" Grid.Column="1"
+                        Text="Insertar"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#16A34A"
+                        Clicked="cmdInsertar_Clicked" />
+
+                <Button x:Name="cmdActualizar"
+                        Grid.Row="1" Grid.Column="0"
+                        Text="Actualizar"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#EA580C"
+                        Clicked="cmdActualizar_Clicked" />
+
+                <Button x:Name="cmdEliminar"
+                        Grid.Row="1" Grid.Column="1"
+                        Text="Eliminar"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#DC2626"
+                        Clicked="cmdEliminar_Clicked" />
+
+                <Button x:Name="cmdVolver"
+                        Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                        Text="Volver"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="White"
+                        TextColor="#065F46"
+                        BorderColor="#065F46"
+                        BorderWidth="2"
+                        Clicked="cmdVolver_Clicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
